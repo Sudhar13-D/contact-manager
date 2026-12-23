@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<meta name="theme-color" content="#f6f7fb">
+	<title>Contact Manager</title>
+	<style>
+		:root{color-scheme:light;--ink:#172033;--muted:#758096;--line:#e7eaf0;--paper:#fff;--bg:#f6f7fb;--accent:#5d5fef;--accent-dark:#494bd3;--danger:#d84b58;--shadow:0 12px 35px rgba(28,39,68,.07)}
+		*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}button,input,textarea{font:inherit}button{cursor:pointer}.app{max-width:1180px;margin:0 auto;padding:36px 28px 60px}.topbar{display:flex;align-items:center;justify-content:space-between;gap:20px;margin-bottom:32px}.brand{display:flex;align-items:center;gap:13px}.brand-icon{width:44px;height:44px;border-radius:14px;background:var(--accent);color:white;display:grid;place-items:center;box-shadow:0 7px 16px #5d5fef3d}.brand-icon svg{width:23px}.brand h1{font-size:21px;line-height:1.2;margin:0;letter-spacing:-.5px}.brand p{margin:3px 0 0;color:var(--muted);font-size:13px}.button{border:0;border-radius:10px;padding:11px 16px;font-weight:650;display:inline-flex;align-items:center;justify-content:center;gap:8px;transition:.18s}.button-primary{background:var(--accent);color:white;box-shadow:0 5px 12px #5d5fef2b}.button-primary:hover{background:var(--accent-dark);transform:translateY(-1px)}.button svg{width:17px;height:17px}.overview{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:27px}.stat{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:17px 19px;display:flex;align-items:center;justify-content:space-between}.stat-label{color:var(--muted);font-size:13px}.stat-value{font-size:25px;font-weight:700;letter-spacing:-.7px;margin-top:3px}.stat-icon{width:38px;height:38px;border-radius:11px;background:#f0f0ff;color:var(--accent);display:grid;place-items:center}.stat-icon svg{width:19px}.toolbar{background:var(--paper);border:1px solid var(--line);border-radius:14px 14px 0 0;padding:17px 19px;display:flex;align-items:center;justify-content:space-between;gap:16px}.toolbar h2{font-size:16px;margin:0}.toolbar h2 span{color:var(--muted);font-weight:500;margin-left:5px}.search-wrap{position:relative;width:min(100%,300px)}.search-wrap svg{position:absolute;left:12px;top:50%;transform:translateY(-50%);width:17px;color:#929bad}.search{width:100%;border:1px solid var(--line);border-radius:9px;padding:10px 12px 10px 38px;outline:none;background:#fff}.search:focus,.field input:focus,.field textarea:focus{border-color:var(--accent);box-shadow:0 0 0 3px #5d5fef17}.contact-list{background:var(--paper);border:1px solid var(--line);border-top:0;border-radius:0 0 14px 14px;overflow:hidden}.contact{padding:15px 19px;display:grid;grid-template-columns:minmax(220px,1.5fr) minmax(150px,1fr) minmax(150px,1fr) auto;align-items:center;gap:16px;border-top:1px solid var(--line)}.contact:first-child{border-top:0}.person{display:flex;align-items:center;gap:12px;min-width:0}.avatar{width:42px;height:42px;flex:0 0 42px;border-radius:13px;display:grid;place-items:center;font-size:14px;font-weight:700;color:#4144a0;background:#ededff}.person-info{min-width:0}.person-name{font-weight:650;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.person-company{font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.contact-detail{min-width:0;color:#505a6d;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.contact-detail small{display:block;color:#9aa2b1;font-size:11px;margin-bottom:2px}.contact-actions{display:flex;gap:5px}.icon-button{width:34px;height:34px;border:0;border-radius:8px;background:transparent;color:#818a9b;display:grid;place-items:center}.icon-button:hover{background:#f2f3f8;color:var(--accent)}.icon-button.delete:hover{background:#fff0f1;color:var(--danger)}.icon-button svg{width:17px}.empty-state{text-align:center;padding:56px 20px}.empty-icon{margin:0 auto 15px;width:54px;height:54px;border-radius:17px;background:#f0f0ff;color:var(--accent);display:grid;place-items:center}.empty-icon svg{width:25px}.empty-state h3{margin:0 0 5px;font-size:16px}.empty-state p{color:var(--muted);font-size:13px;margin:0 auto 18px;max-width:310px}.empty-state .button{padding:9px 13px}.hidden{display:none!important}.modal-backdrop{position:fixed;inset:0;background:#161c2c75;display:grid;place-items:center;padding:20px;z-index:5}.modal{width:min(100%,480px);background:white;border-radius:17px;box-shadow:0 25px 80px #11182a3b;overflow:hidden}.modal-head{padding:22px 24px 16px;display:flex;align-items:flex-start;justify-content:space-between}.modal-head h2{font-size:19px;margin:0}.modal-head p{font-size:13px;color:var(--muted);margin:4px 0 0}.close-button{border:0;background:transparent;color:#7e8797;font-size:24px;line-height:1;padding:0 3px}.form{padding:4px 24px 23px}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.field{display:flex;flex-direction:column;gap:6px}.field.full{grid-column:1/-1}.field label{font-size:12px;font-weight:650;color:#4f596c}.field input,.field textarea{width:100%;border:1px solid #e1e5ed;border-radius:8px;padding:10px 11px;outline:none;color:var(--ink);background:white}.field textarea{resize:vertical;min-height:75px}.form-footer{display:flex;justify-content:flex-end;gap:9px;margin-top:21px}.button-secondary{background:#f1f2f6;color:#4b5568}.button-secondary:hover{background:#e8eaf0}.notice{font-size:12px;color:var(--muted);padding:14px 0 0;text-align:center}.toast{position:fixed;bottom:22px;left:50%;transform:translate(-50%,20px);opacity:0;background:#20283a;color:white;padding:11px 16px;border-radius:10px;font-size:13px;transition:.2s;pointer-events:none;z-index:10}.toast.show{transform:translate(-50%,0);opacity:1}
+		@media(max-width:720px){.app{padding:24px 16px 40px}.contact{grid-template-columns:minmax(0,1fr) auto;gap:10px}.contact-detail{display:none}.overview{gap:9px}.stat{padding:13px}.stat-icon{display:none}.stat-value{font-size:22px}.toolbar{padding:14px;align-items:flex-start;flex-direction:column}.search-wrap{width:100%}.contact-list{border-radius:0 0 12px 12px}.contact{padding:13px 14px}.topbar{margin-bottom:22px}}
+		@media(max-width:420px){.brand p{font-size:12px}.brand h1{font-size:19px}.button-primary{padding:10px 12px;font-size:13px}.overview{grid-template-columns:repeat(3,1fr)}.stat-label{font-size:11px}.stat-value{font-size:20px}.form-grid{grid-template-columns:1fr}.field.full{grid-column:auto}}
+	</style>
+</head>
+<body>
+	<main class="app">
+		<header class="topbar">
+			<div class="brand">
+				<div class="brand-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M16 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2M10 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8ZM20 8v6m3-3h-6"/></svg></div>
+				<div><h1>Contact Manager</h1><p>Your people, all in one place</p></div>
+			</div>
+			<button class="button button-primary" id="addContact"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14m-7-7h14"/></svg>Add contact</button>
+		</header>
+
+		<section class="overview" aria-label="Contact summary">
+			<div class="stat"><div><div class="stat-label">Total contacts</div><div class="stat-value" id="totalCount">0</div></div><div class="stat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M16 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2M10 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm10-6v6m3-3h-6"/></svg></div></div>
+			<div class="stat"><div><div class="stat-label">With email</div><div class="stat-value" id="emailCount">0</div></div><div class="stat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></div></div>
+			<div class="stat"><div><div class="stat-label">With phone</div><div class="stat-value" id="phoneCount">0</div></div><div class="stat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6.6 3h3l1.5 4.5-2 1.5a15 15 0 0 0 5.9 5.9l1.5-2L21 14.4v3a2 2 0 0 1-2.2 2A17.8 17.8 0 0 1 4.6 5.2 2 2 0 0 1 6.6 3Z"/></svg></div></div>
+		</section>
+
+		<section aria-label="Your contacts">
+			<div class="toolbar"><h2>All contacts <span id="resultCount">0</span></h2><label class="search-wrap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input class="search" id="searchInput" type="search" placeholder="Search name, email, company..." aria-label="Search contacts"></label></div>
+			<div class="contact-list" id="contactList"></div>
+		</section>
+		<p class="notice">Your contacts are saved privately in this browser.</p>
+	</main>
+
+	<div class="modal-backdrop hidden" id="modalBackdrop" role="presentation">
+		<section class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+			<div class="modal-head"><div><h2 id="modalTitle">Add a contact</h2><p>Keep important details close at hand.</p></div><button class="close-button" id="closeModal" aria-label="Close dialog">×</button></div>
+			<form class="form" id="contactForm">
+				<div class="form-grid">
+					<div class="field full"><label for="name">Full name *</label><input id="name" name="name" required maxlength="100" autocomplete="name" placeholder="e.g. Alex Morgan"></div>
+					<div class="field"><label for="email">Email</label><input id="email" name="email" type="email" maxlength="150" autocomplete="email" placeholder="alex@example.com"></div>
+					<div class="field"><label for="phone">Phone</label><input id="phone" name="phone" type="tel" maxlength="40" autocomplete="tel" placeholder="(555) 123-4567"></div>
+					<div class="field full"><label for="company">Company</label><input id="company" name="company" maxlength="100" autocomplete="organization" placeholder="Company or organization"></div>
+					<div class="field full"><label for="notes">Notes</label><textarea id="notes" name="notes" maxlength="500" placeholder="Anything you want to remember..."></textarea></div>
+				</div>
+				<div class="form-footer"><button class="button button-secondary" type="button" id="cancelForm">Cancel</button><button class="button button-primary" type="submit" id="saveButton">Save contact</button></div>
+			</form>
+		</section>
+	</div>
+	<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+	<script>
+		(() => {
+			const STORAGE_KEY = 'contact-manager-contacts-v1';
+			const list = document.getElementById('contactList');
+			const form = document.getElementById('contactForm');
+			const backdrop = document.getElementById('modalBackdrop');
+			const search = document.getElementById('searchInput');
+			let contacts = loadContacts();
+			let editingId = null;
+			let toastTimer;
+
+			function loadContacts() {
+				try {
+					const value = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+					return Array.isArray(value) ? value.filter(item => item && typeof item.id === 'string' && typeof item.name === 'string') : [];
+				} catch { return []; }
+			}
+			function saveContacts() {
+				try { localStorage.setItem(STORAGE_KEY, JSON.stringify(contacts)); }
+				catch { showToast('Could not save contacts in this browser.'); }
+			}
+			function escapeHTML(value) {
+				return String(value || '').replace(/[&<>"']/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
+			}
+			function initials(name) {
+				return name.trim().split(/\s+/).slice(0, 2).map(part => part[0] || '').join('').toUpperCase() || '?';
+			}
+			function render() {
+				const query = search.value.trim().toLowerCase();
+				const filtered = contacts.filter(contact => [contact.name, contact.email, contact.phone, contact.company, contact.notes].some(value => String(value || '').toLowerCase().includes(query)));
+				document.getElementById('totalCount').textContent = contacts.length;
+				document.getElementById('emailCount').textContent = contacts.filter(contact => contact.email).length;
+				document.getElementById('phoneCount').textContent = contacts.filter(contact => contact.phone).length;
+				document.getElementById('resultCount').textContent = query ? `(${filtered.length} of ${contacts.length})` : `(${contacts.length})`;
+				if (!filtered.length) {
+					const searching = Boolean(query);
+					list.innerHTML = `<div class="empty-state"><div class="empty-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></div><h3>${searching ? 'No matching contacts' : 'Your contact list is empty'}</h3><p>${searching ? 'Try another name, email, or company.' : 'Add someone to get started. Your contacts will be saved in this browser.'}</p>${searching ? '' : '<button class="button button-primary" data-action="add">Add your first contact</button>'}</div>`;
+					return;
+				}
+				list.innerHTML = filtered.map(contact => `<article class="contact"><div class="person"><div class="avatar" aria-hidden="true">${escapeHTML(initials(contact.name))}</div><div class="person-info"><div class="person-name">${escapeHTML(contact.name)}</div><div class="person-company">${escapeHTML(contact.company || 'No company')}</div></div></div><div class="contact-detail"><small>EMAIL</small>${escapeHTML(contact.email || '—')}</div><div class="contact-detail"><small>PHONE</small>${escapeHTML(contact.phone || '—')}</div><div class="contact-actions"><button class="icon-button" data-action="edit" data-id="${escapeHTML(contact.id)}" aria-label="Edit ${escapeHTML(contact.name)}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m15 5 4 4M4 20l4-.8L19 8a2.1 2.1 0 0 0-3-3L5 16l-1 4Z"/></svg></button><button class="icon-button delete" data-action="delete" data-id="${escapeHTML(contact.id)}" aria-label="Delete ${escapeHTML(contact.name)}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 7h16M10 11v6m4-6v6M5 7l1 14h12l1-14M9 7V4h6v3"/></svg></button></div></article>`).join('');
+			}
+			function openModal(contact) {
+				editingId = contact ? contact.id : null;
+				form.reset();
+				document.getElementById('modalTitle').textContent = contact ? 'Edit contact' : 'Add a contact';
+				document.getElementById('saveButton').textContent = contact ? 'Save changes' : 'Save contact';
+				if (contact) for (const key of ['name', 'email', 'phone', 'company', 'notes']) form.elements[key].value = contact[key] || '';
+				backdrop.classList.remove('hidden');
+				document.getElementById('name').focus();
+			}
+			function closeModal() { backdrop.classList.add('hidden'); editingId = null; }
+			function showToast(message) {
+				const toast = document.getElementById('toast');
+				toast.textContent = message;
+				toast.classList.add('show');
+				clearTimeout(toastTimer);
+				toastTimer = setTimeout(() => toast.classList.remove('show'), 2400);
+			}
+
+			document.getElementById('addContact').addEventListener('click', () => openModal());
+			document.getElementById('closeModal').addEventListener('click', closeModal);
+			document.getElementById('cancelForm').addEventListener('click', closeModal);
+			backdrop.addEventListener('click', event => { if (event.target === backdrop) closeModal(); });
+			document.addEventListener('keydown', event => { if (event.key === 'Escape' && !backdrop.classList.contains('hidden')) closeModal(); });
+			search.addEventListener('input', render);
+			list.addEventListener('click', event => {
+				const button = event.target.closest('[data-action]');
+				if (!button) return;
+				const { action, id } = button.dataset;
+				if (action === 'add') openModal();
+				if (action === 'edit') { const contact = contacts.find(item => item.id === id); if (contact) openModal(contact); }
+				if (action === 'delete') {
+					const contact = contacts.find(item => item.id === id);
+					if (contact && window.confirm(`Delete ${contact.name} from your contacts?`)) {
+						contacts = contacts.filter(item => item.id !== id);
+						saveContacts(); render(); showToast('Contact deleted.');
+					}
+				}
+			});
+			form.addEventListener('submit', event => {
+				event.preventDefault();
+				const data = Object.fromEntries(new FormData(form).entries());
+				const name = data.name.trim();
+				if (!name) return;
+				if (editingId) {
+					contacts = contacts.map(contact => contact.id === editingId ? { ...contact, ...data, name } : contact);
+					showToast('Contact updated.');
+				} else {
+					contacts.unshift({ ...data, name, id: (globalThis.crypto && crypto.randomUUID) ? crypto.randomUUID() : `${Date.now()}-${Math.random().toString(36).slice(2)}` });
+					showToast('Contact added.');
+				}
+				saveContacts(); closeModal(); render();
+			});
+			render();
+		})();
+	</script>
+</body>
+</html>
